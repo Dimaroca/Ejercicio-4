@@ -1,0 +1,63 @@
+Sistema de Batalla en Java
+
+Descripcion
+Este proyecto implementa un sistema de batalla por turnos en Java entre un jugador y enemigos. Esta diseñado usando herencia, con la clase base Persona y subclases Jugador y Enemigo. La clase Batalla se encarga de manejar las interacciones entre ellos, como ataques, uso de pociones y habilidades especiales.
+
+Clases Principales
+
+Persona
+Clase base para todos los personajes del juego.
+Atributos:
+
+* nombre: nombre del personaje.
+* vida: puntos de vida actuales.
+* ataque: puntos de ataque.
+  Metodos:
+* recibirDaño(int danio): reduce la vida.
+* curar(int cantidad): aumenta la vida.
+* aumentarAtaque(int cantidad): incrementa el ataque.
+* Getters y setters para todos los atributos.
+
+Jugador (hereda de Persona)
+Representa al jugador controlado por el usuario.
+Atributos adicionales:
+
+* item: nombre del objeto que posee el jugador.
+* cantidad: cantidad de objetos disponibles.
+  Metodos:
+* getItem(): devuelve el nombre del objeto.
+* getCantidad(): devuelve la cantidad disponible.
+* setCantidad(int pts): modifica la cantidad de objetos.
+
+Enemigo (hereda de Persona)
+Representa a los enemigos del juego.
+Atributos adicionales:
+
+* habilidad: habilidad especial que puede usar el enemigo.
+  Metodos:
+* getHabilidad(): devuelve la habilidad del enemigo.
+
+Batalla
+Clase que controla las interacciones de combate entre Jugador y Enemigo.
+Atributos:
+
+* rnd: objeto Random para posibles futuras funciones aleatorias.
+  Metodos:
+* atacar(Jugador jugador, Enemigo enemigo): el jugador ataca a un enemigo, reduciendo su vida segun el ataque del jugador.
+* usarPocion(Jugador jugador, String tipoPocion): permite al jugador usar pociones de vida o ataque.
+* aplicarHabilidad(Enemigo enemigo, Jugador jugador): aplica la habilidad especial del enemigo sobre el o el jugador.
+* obtenerEnemigos(int turno, Enemigo orco, Enemigo espectro, Enemigo dragon, Enemigo orcoMejorado, Enemigo espectroMejorado, Enemigo dragonMejorado): devuelve un arreglo de enemigos segun el turno del juego.
+
+Funcionalidad
+
+* Combate por turnos: el jugador puede atacar o usar pociones en su turno.
+* Habilidades enemigas: los enemigos aplican habilidades especiales que afectan al jugador o a si mismos.
+* Gestion de pociones: el jugador tiene un numero limitado de pociones de vida y ataque.
+* Progresion de enemigos: los enemigos pueden cambiar a versiones mejoradas en turnos avanzados.
+
+Posibles Mejoras
+
+* Implementar un sistema de niveles o experiencia.
+* Anadir mas tipos de habilidades y efectos de estado.
+* Integrar interfaz grafica para mayor interactividad.
+* Implementar aleatoriedad en ataques y habilidades.
